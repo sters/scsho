@@ -1,0 +1,65 @@
+{
+  "name": "scsho",
+  "version": "1.0.0",
+  "description": "Mac screenshot and screen recording tool",
+  "main": "dist/main/index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "package": "electron-builder",
+    "test": "vitest",
+    "test:ui": "vitest --ui",
+    "test:coverage": "vitest --coverage",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "type-check": "tsc --noEmit"
+  },
+  "build": {
+    "appId": "com.sters.scsho",
+    "productName": "scsho",
+    "mac": {
+      "icon": "assets/tray-icon-original.png",
+      "category": "public.app-category.utilities"
+    },
+    "files": [
+      "dist/**/*",
+      "assets/**/*"
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sters/scsho.git"
+  },
+  "keywords": [
+    "electron",
+    "screenshot",
+    "screen-recording",
+    "mac"
+  ],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/sters/scsho/issues"
+  },
+  "homepage": "https://github.com/sters/scsho#readme",
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "@typescript-eslint/eslint-plugin": "^8.46.4",
+    "@typescript-eslint/parser": "^8.46.4",
+    "electron": "^39.1.1",
+    "electron-builder": "^26.0.12",
+    "eslint": "^8.57.1",
+    "eslint-plugin-vitest": "^0.5.4",
+    "globals": "^16.5.0",
+    "happy-dom": "^20.0.10",
+    "sharp": "^0.34.5",
+    "typescript": "^5.9.3",
+    "vite": "^7.2.2",
+    "vite-plugin-electron": "^0.29.0",
+    "vite-plugin-electron-renderer": "^0.14.6",
+    "vitest": "^4.0.8"
+  },
+  "dependencies": {
+    "electron-store": "^11.0.2"
+  }
+}

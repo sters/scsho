@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Area Capture</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      cursor: crosshair;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-app-region: no-drag;
+      user-select: none;
+    }
+
+    #overlay-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.3);
+    }
+
+    #selection-box {
+      position: absolute;
+      border: 2px solid #007AFF;
+      background: rgba(0, 122, 255, 0.1);
+      display: none;
+      pointer-events: none;
+    }
+
+    #coordinates-display {
+      position: absolute;
+      background: rgba(0, 0, 0, 0.8);
+      color: white;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      pointer-events: none;
+      display: none;
+    }
+
+    #instructions {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(0, 0, 0, 0.8);
+      color: white;
+      padding: 20px 30px;
+      border-radius: 8px;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    #instructions h2 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    #instructions p {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    #action-buttons {
+      position: fixed;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0, 0, 0, 0.9);
+      padding: 12px;
+      border-radius: 12px;
+      z-index: 100;
+      display: flex;
+      gap: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+      pointer-events: auto;
+    }
+
+    .action-btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: white;
+    }
+
+    .action-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    #btn-save {
+      background: #007AFF;
+    }
+
+    #btn-save:hover {
+      background: #0051D5;
+    }
+
+    #btn-copy {
+      background: #34C759;
+    }
+
+    #btn-copy:hover {
+      background: #248A3D;
+    }
+
+    #btn-cancel-action {
+      background: #8E8E93;
+    }
+
+    #btn-cancel-action:hover {
+      background: #636366;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="overlay-canvas"></canvas>
+  <div id="selection-box"></div>
+  <div id="coordinates-display"></div>
+  <div id="instructions">
+    <h2>Select Area to Capture</h2>
+    <p>Drag to select an area</p>
+    <p style="margin-top: 8px; font-size: 12px; opacity: 0.7;">Press ESC to cancel</p>
+  </div>
+
+  <div id="action-buttons" class="hidden">
+    <button id="btn-save" class="action-btn">Save</button>
+    <button id="btn-copy" class="action-btn">Copy</button>
+    <button id="btn-cancel-action" class="action-btn">Cancel</button>
+  </div>
+
+  <script type="module" src="/src/renderer/overlay-window.js"></script>
+</body>
+</html>

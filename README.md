@@ -1,1 +1,1 @@
-# scsho
+# scsho - Screen Capture Tool

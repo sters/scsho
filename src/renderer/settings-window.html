@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings - scsho</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: #f5f5f5;
+      color: #333;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .settings-container {
+      max-width: 700px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      padding: 30px;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 30px;
+      color: #1a1a1a;
+      border-bottom: 2px solid #007AFF;
+      padding-bottom: 10px;
+    }
+
+    .settings-section {
+      margin-bottom: 30px;
+    }
+
+    .settings-section h2 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 15px;
+      color: #555;
+    }
+
+    .setting-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+      gap: 10px;
+    }
+
+    .setting-item label {
+      flex: 0 0 180px;
+      font-size: 14px;
+      color: #666;
+    }
+
+    .setting-item input[type="text"],
+    .setting-item input[type="number"],
+    .setting-item select {
+      flex: 1;
+      padding: 8px 12px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 14px;
+      background: white;
+      transition: border-color 0.2s;
+    }
+
+    .setting-item input[type="text"]:focus,
+    .setting-item input[type="number"]:focus,
+    .setting-item select:focus {
+      outline: none;
+      border-color: #007AFF;
+    }
+
+    .setting-item input[type="text"][readonly] {
+      background: #f9f9f9;
+      cursor: default;
+    }
+
+    .setting-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+
+    .setting-item button {
+      padding: 8px 16px;
+      background: #007AFF;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+
+    .setting-item button:hover {
+      background: #0056b3;
+    }
+
+    .setting-item button:active {
+      background: #004085;
+    }
+
+    .setting-item span {
+      font-size: 14px;
+      color: #999;
+      min-width: 40px;
+    }
+
+    .settings-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid #eee;
+    }
+
+    .settings-actions button {
+      padding: 10px 24px;
+      border: none;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    #btn-save {
+      background: #007AFF;
+      color: white;
+    }
+
+    #btn-save:hover {
+      background: #0056b3;
+    }
+
+    #btn-reset {
+      background: #FF3B30;
+      color: white;
+    }
+
+    #btn-reset:hover {
+      background: #cc2e25;
+    }
+
+    #btn-cancel {
+      background: #8E8E93;
+      color: white;
+    }
+
+    #btn-cancel:hover {
+      background: #636366;
+    }
+
+    .recording-button {
+      min-width: 100px;
+    }
+
+    @media (max-width: 600px) {
+      .setting-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .setting-item label {
+        flex: none;
+        margin-bottom: 5px;
+      }
+
+      .setting-item input,
+      .setting-item select {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="settings-container">
+    <h1>Settings</h1>
+
+    <section class="settings-section">
+      <h2>Hotkeys</h2>
+      <div class="setting-item">
+        <label for="hotkey-freeze">Freeze Capture:</label>
+        <input type="text" id="hotkey-freeze" readonly />
+        <button id="btn-record-freeze" class="recording-button">Record</button>
+      </div>
+      <div class="setting-item">
+        <label for="hotkey-quick">Quick Capture:</label>
+        <input type="text" id="hotkey-quick" readonly />
+        <button id="btn-record-quick" class="recording-button">Record</button>
+      </div>
+      <div class="setting-item">
+        <label for="hotkey-recording">Start Recording:</label>
+        <input type="text" id="hotkey-recording" readonly />
+        <button id="btn-record-recording" class="recording-button">Record</button>
+      </div>
+    </section>
+
+    <section class="settings-section">
+      <h2>Save Settings</h2>
+      <div class="setting-item">
+        <label for="save-location">Default Save Location:</label>
+        <input type="text" id="save-location" readonly />
+        <button id="btn-browse-location">Browse...</button>
+      </div>
+      <div class="setting-item">
+        <label for="image-format">Image Format:</label>
+        <select id="image-format">
+          <option value="png">PNG</option>
+          <option value="jpeg">JPEG</option>
+        </select>
+      </div>
+      <div class="setting-item">
+        <label for="video-format">Video Format:</label>
+        <select id="video-format">
+          <option value="webm">WebM</option>
+          <option value="mp4">MP4</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="settings-section">
+      <h2>Recording Settings</h2>
+      <div class="setting-item">
+        <label for="frame-rate">Frame Rate:</label>
+        <input type="number" id="frame-rate" min="1" max="120" />
+        <span>fps</span>
+      </div>
+      <div class="setting-item">
+        <label for="bitrate">Video Bitrate:</label>
+        <input type="number" id="bitrate" min="100000" step="100000" />
+        <span>bps</span>
+      </div>
+      <div class="setting-item">
+        <label for="audio-enabled">
+          <input type="checkbox" id="audio-enabled" />
+          Enable Audio Recording
+        </label>
+      </div>
+    </section>
+
+    <section class="settings-section">
+      <h2>UI Settings</h2>
+      <div class="setting-item">
+        <label for="show-notifications">
+          <input type="checkbox" id="show-notifications" />
+          Show Notifications
+        </label>
+      </div>
+      <div class="setting-item">
+        <label for="auto-save">
+          <input type="checkbox" id="auto-save" />
+          Auto-save to Default Location
+        </label>
+      </div>
+    </section>
+
+    <div class="settings-actions">
+      <button id="btn-cancel">Cancel</button>
+      <button id="btn-reset">Reset to Defaults</button>
+      <button id="btn-save">Save</button>
+    </div>
+  </div>
+
+  <script type="module" src="./settings-init.js"></script>
+</body>
+</html>
